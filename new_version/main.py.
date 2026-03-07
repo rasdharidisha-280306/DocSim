@@ -1,0 +1,25 @@
+# this is the main file
+from preprocess import preprocesses_text
+from similarity import text_to_vector ,  magnitude ,cosine_similarity
+from file_loader import  file_loader
+
+def compare_documents(doc1_path , doc2_path) :
+    text1 = file_loader(doc1_path)
+    text2 = file_loader(doc2_path)
+    #preprocess the text
+    words1 = preprocesses_text(text1)
+    words2 = preprocesses_text(text2)
+    
+    #convert words intto vectors for calculation
+    vect1 = text_to_vector(words1)
+    vect2 = text_to_vector(words2)
+    #ccalculate te cosine similarity 
+    similarity = cosine_similarity(vect1 , vect2)
+
+    #output
+    print(f"the Cosine similarity for the given two documents = {similarity : .4f}")
+if __name__ == "__main__" :
+    print("===Document Similarity Checker===")
+    doc1 = input("Enter the path of document 1:")
+    doc2 = input("enter the path of document 2: ")
+    compare_documents(doc1 ,  doc2)
